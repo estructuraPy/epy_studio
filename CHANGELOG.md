@@ -4,6 +4,14 @@ All notable changes to `epy_studio` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.7] — 2026-12-04
+
+### Changed
+
+- ePy Draft 0.7.3: the expansion also renders the expanded report to PDF
+  (`reporte_expandido_<version>.pdf`), through the suite engine with a Qt
+  reading copy as fallback.
+
 ## [0.11.6] — 2026-12-04
 
 ### Changed

@@ -396,3 +396,86 @@ Filename: "{app}\epy_papers.exe"; Parameters: "--unregister"; \
 Filename: "{app}\epy_draft.exe"; Parameters: "--unregister"; \
     RunOnceId: "UnregCraft"; Flags: runascurrentuser nowait; Components: craft
 #endif
+
+[Code]
+function CompareVersion(V1, V2: string): Integer;
+var
+  P1, P2, N1, N2: Integer;
+  S1, S2: string;
+begin
+  Result := 0;
+  repeat
+    P1 := Pos('.', V1);
+    P2 := Pos('.', V2);
+    if P1 > 0 then
+    begin
+      S1 := Copy(V1, 1, P1 - 1);
+      V1 := Copy(V1, P1 + 1, Length(V1));
+    end
+    else
+    begin
+      S1 := V1;
+      V1 := '';
+    end;
+    if P2 > 0 then
+    begin
+      S2 := Copy(V2, 1, P2 - 1);
+      V2 := Copy(V2, P2 + 1, Length(V2));
+    end
+    else
+    begin
+      S2 := V2;
+      V2 := '';
+    end;
+    N1 := StrToIntDef(S1, 0);
+    N2 := StrToIntDef(S2, 0);
+    if N1 < N2 then
+    begin
+      Result := -1;
+      Exit;
+    end;
+    if N1 > N2 then
+    begin
+      Result := 1;
+      Exit;
+    end;
+  until (V1 = '') and (V2 = '');
+end;
+
+function InstalledVersion(): string;
+var
+  Version: string;
+begin
+  Result := '';
+  if RegQueryStringValue(HKCU,
+    'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#AppId}_is1',
+    'DisplayVersion', Version) then
+    Result := Version
+  else if RegQueryStringValue(HKLM,
+    'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#AppId}_is1',
+    'DisplayVersion', Version) then
+    Result := Version;
+end;
+
+function InitializeSetup(): Boolean;
+var
+  Prev: string;
+begin
+  Result := True;
+  Prev := InstalledVersion();
+  if Prev = '' then
+    Exit;
+  if CompareVersion(Prev, '{#AppVersion}') < 0 then
+    Result := MsgBox('Se detectó la versión anterior ' + Prev + '.' + #13#10 +
+      'Esta instalación la actualizará a la versión {#AppVersion}.' + #13#10 +
+      '¿Desea actualizar?', mbConfirmation, MB_YESNO) = IDYES
+  else if CompareVersion(Prev, '{#AppVersion}') > 0 then
+    Result := MsgBox('La versión instalada (' + Prev +
+      ') es posterior a esta ({#AppVersion}).' + #13#10 +
+      'Está a punto de instalar una VERSIÓN ANTERIOR.' + #13#10 +
+      '¿Desea instalar la versión anterior de todos modos?',
+      mbConfirmation, MB_YESNO) = IDYES
+  else
+    Result := MsgBox('La versión {#AppVersion} ya está instalada.' + #13#10 +
+      '¿Desea reinstalarla?', mbConfirmation, MB_YESNO) = IDYES;
+end;

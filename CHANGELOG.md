@@ -4,6 +4,17 @@ All notable changes to `epy_studio` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.9] — 2026-12-04
+
+### Changed
+
+- ePy Draft 0.10.0: reshape a report into a book or a paper, expansion
+  magnitude control, base-draft quality evaluation and the deterministic
+  orthography/citation cleanup.
+- ePy Files 0.5.0: `aggregate_insumos` writes a sourced `hechos.epyx` from
+  every file in the input folder.
+- ePy Project and ePy Files: the epy_docs render gate (`docs_bridge`) added.
+
 ## [0.11.8] — 2026-12-04
 
 ### Changed

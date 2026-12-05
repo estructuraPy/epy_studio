@@ -4,6 +4,15 @@ All notable changes to `epy_studio` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.8] — 2026-12-04
+
+### Changed
+
+- ePy Draft 0.8.0: surgical revisions — unchanged sections are reused verbatim
+  and only the sections whose text changed are re-expanded; figures resolve
+  from the project manifest, unresolved markers are dropped, and the expanded
+  report is rendered to PDF.
+
 ## [0.11.7] — 2026-12-04
 
 ### Changed
